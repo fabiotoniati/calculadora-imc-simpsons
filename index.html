@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de IMC — Os Simpsons</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FCD646',
+        'on-primary': '#1E1B12',
+        'primary-hover': '#E8C434',
+        'secondary': '#9AD1F1',
+        'on-secondary': '#001E2C',
+        'sky-top': '#8CC7EC',
+        'sky-bottom': '#CBE7F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B12',
+        'surface-header': '#DEF1FA',
+        'on-surface-header': '#1E1B12',
+        'surface-donut': '#EEF8FE',
+        'on-surface-donut': '#1E1B12',
+        'outline': '#2D3748',
+        'muted': '#635E52',
+        'bmi-underweight': '#8ED1EE',
+        'bmi-normal': '#8FD174',
+        'bmi-overweight': '#FCE15D',
+        'bmi-obesity': '#F38E36',
+        'bmi-severe': '#C83228',
+        'on-bmi-light': '#1E1B12',
+        'on-bmi-dark': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kavoon"', 'sans-serif'],
+        'headline': ['"Truculenta"', 'sans-serif'],
+        'title': ['"Truculenta"', 'sans-serif'],
+        'body': ['"Truculenta"', 'sans-serif'],
+        'label': ['"Truculenta"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'pointer-slide': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pointer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pointer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kavoon&family=Truculenta:opsz,wght@12..72,400;12..72,500;12..72,600;12..72,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .simpsons-title-stroke {
+      -webkit-text-stroke: 2px #1E1B12;
+      paint-order: stroke fill;
+      text-shadow: 0 2px 0 #1E1B12;
+    }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    .nuvem {
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body class="bg-sky-bottom text-on-surface font-body antialiased">
+  <main class="relative min-h-screen w-full bg-gradient-to-b from-sky-top to-sky-bottom flex flex-col items-center justify-center px-gutter-lg py-section overflow-hidden">
+
+    <!-- Nuvens de Springfield (cada grupo flutua de forma independente) -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-55" viewBox="0 0 1408 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="nuvem" fill="#FFFFFF" opacity="0.45">
+        <ellipse cx="160" cy="490" rx="140" ry="42"></ellipse>
+        <circle cx="115" cy="470" r="48"></circle>
+        <circle cx="185" cy="462" r="56"></circle>
+      </g>
+      <g class="nuvem" fill="#FFFFFF" opacity="0.45">
+        <ellipse cx="1270" cy="430" rx="165" ry="46"></ellipse>
+        <circle cx="1210" cy="410" r="52"></circle>
+        <circle cx="1295" cy="402" r="62"></circle>
+      </g>
+      <g class="nuvem" fill="#FFFFFF" opacity="0.45">
+        <ellipse cx="320" cy="180" rx="110" ry="30"></ellipse>
+        <circle cx="290" cy="166" r="36"></circle>
+        <circle cx="348" cy="164" r="40"></circle>
+      </g>
+      <g class="nuvem" fill="#FFFFFF" opacity="0.45">
+        <ellipse cx="1110" cy="190" rx="125" ry="34"></ellipse>
+        <circle cx="1075" cy="175" r="38"></circle>
+        <circle cx="1140" cy="172" r="44"></circle>
+      </g>
+    </svg>
+
+    <!-- Card Principal da Calculadora -->
+    <article class="relative z-10 w-full max-w-[640px] bg-surface text-on-surface border-2 border-outline rounded-lg overflow-hidden shadow-2xl">
+      <!-- Cabeçalho -->
+      <header class="bg-surface-header text-on-surface-header px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <img src="homer.png" alt="Homer Simpson" class="h-14 sm:h-16 w-auto object-contain shrink-0">
+        <h1 class="min-w-0 font-display text-display-lg-mobile sm:text-display-lg text-primary text-center simpsons-title-stroke">Calculadora de IMC</h1>
+        <img src="rosquinha.png" alt="Rosquinha rosa com granulado" class="h-12 sm:h-14 w-auto object-contain shrink-0">
+      </header>
+
+      <!-- Corpo -->
+      <div class="px-gutter-xl sm:px-section pt-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
+        <form id="imc-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Linha Peso -->
+          <div class="flex items-center gap-gutter-md">
+            <div class="grid grid-cols-2 gap-gutter-md flex-1 items-stretch">
+              <label for="peso" class="px-gutter-lg py-2.5 bg-surface border-2 border-outline rounded-md font-body text-body-lg text-on-surface flex items-center cursor-pointer">
+                <span>Peso (kg)</span>
+              </label>
+              <input id="peso" name="peso" type="number" step="0.1" min="1" max="500" inputmode="decimal" placeholder="Ex: 70,5" required class="w-full px-gutter-lg py-2.5 bg-surface border-2 border-outline rounded-md font-body text-body-lg text-on-surface placeholder:text-muted focus:ring-2 focus:ring-primary focus:border-outline tabular-nums">
+            </div>
+            <img src="balanca.png" alt="Balança" class="w-9 h-9 object-contain shrink-0">
+          </div>
+
+          <!-- Linha Altura (aceita metros como 1.75 ou centímetros como 175) -->
+          <div class="flex items-center gap-gutter-md">
+            <div class="grid grid-cols-2 gap-gutter-md flex-1 items-stretch">
+              <label for="altura" class="px-gutter-lg py-2.5 bg-surface border-2 border-outline rounded-md font-body text-body-lg text-on-surface flex items-center cursor-pointer">
+                <span>Altura (m ou cm)</span>
+              </label>
+              <input id="altura" name="altura" type="number" step="0.01" min="0.4" max="280" inputmode="decimal" placeholder="Ex: 1,75 ou 175" required class="w-full px-gutter-lg py-2.5 bg-surface border-2 border-outline rounded-md font-body text-body-lg text-on-surface placeholder:text-muted focus:ring-2 focus:ring-primary focus:border-outline tabular-nums">
+            </div>
+            <img src="medida.png" alt="Fita métrica" class="w-9 h-9 object-contain shrink-0">
+          </div>
+
+          <!-- Botão Calcular -->
+          <button id="btn-calcular" type="submit" class="mt-1 w-full py-2.5 px-gutter-xl bg-primary hover:bg-primary-hover text-on-primary border-2 border-outline border-b-4 rounded-md font-headline text-headline-md transition-colors duration-state-change ease-state-change active:translate-y-0.5 active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline cursor-pointer">
+            <span>Calcular IMC</span>
+          </button>
+        </form>
+
+        <!-- Feedback de Erro -->
+        <div id="erro-msg" role="alert" class="hidden rounded-md border-2 border-bmi-severe bg-red-50 px-gutter-lg py-2 text-center font-label text-label-lg text-bmi-severe"></div>
+
+        <!-- Barra de Espectro do IMC (6 faixas oficiais da OMS) -->
+        <div class="flex flex-col gap-1.5 pt-1">
+          <div class="grid grid-cols-6 rounded-full overflow-hidden text-center border border-outline">
+            <div class="bg-bmi-underweight text-on-bmi-light py-1 px-0.5 flex items-center justify-center">
+              <span class="font-label text-[11px] leading-tight">Abaixo do peso</span>
+            </div>
+            <div class="bg-bmi-normal text-on-bmi-light py-1 px-0.5 flex items-center justify-center">
+              <span class="font-label text-[11px] leading-tight">Peso normal</span>
+            </div>
+            <div class="bg-bmi-overweight text-on-bmi-light py-1 px-0.5 flex items-center justify-center">
+              <span class="font-label text-[11px] leading-tight">Sobrepeso</span>
+            </div>
+            <div class="bg-bmi-obesity text-on-bmi-light py-1 px-0.5 flex items-center justify-center">
+              <span class="font-label text-[11px] leading-tight">Obesidade I</span>
+            </div>
+            <div class="bg-orange-600 text-on-bmi-dark py-1 px-0.5 flex items-center justify-center">
+              <span class="font-label text-[11px] leading-tight">Obesidade II</span>
+            </div>
+            <div class="bg-bmi-severe text-on-bmi-dark py-1 px-0.5 flex items-center justify-center">
+              <span class="font-label text-[11px] leading-tight">Obesidade III</span>
+            </div>
+          </div>
+
+          <!-- Ponteiro Indicador Dinâmico -->
+          <div class="relative h-3.5 w-full" aria-hidden="true">
+            <div id="imc-ponteiro" class="absolute top-0 -translate-x-1/2 transition-[left] duration-pointer-slide ease-pointer-slide" style="left: 25%;">
+              <svg width="16" height="12" viewBox="0 0 16 12" class="text-outline fill-current">
+                <polygon points="8,0 16,12 0,12"></polygon>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultado do IMC -->
+        <div id="resultado" role="region" aria-live="polite" class="text-center font-body text-headline-md text-on-surface tabular-nums">
+          <span>Seu IMC: <strong id="imc-valor">24,50 — Peso normal</strong></span>
+        </div>
+
+        <!-- Card de Equivalência em Donuts -->
+        <section aria-live="polite" class="bg-surface-donut text-on-surface-donut border border-outline/30 rounded-md px-gutter-xl py-gutter-lg flex items-center gap-gutter-lg">
+          <img src="rosquinhas.png" alt="Pilha de rosquinhas" class="w-16 h-auto object-contain shrink-0">
+          <div class="flex-1 text-center">
+            <h2 class="font-headline text-title-md text-on-surface-donut">Sua Equivalência em Donuts</h2>
+            <p id="donut-texto" class="font-body text-body-lg text-on-surface-donut tabular-nums">
+              Você tem o peso de 350 donuts
+            </p>
+            <p id="homer-frase" class="font-label text-label-sm text-muted mt-0.5">
+              &#34;Mmm... equilíbrio perfeito!&#34; — Homer Simpson
+            </p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Atalhos de Personagens de Springfield -->
+    <nav aria-label="Personagens de Springfield" class="relative z-10 mt-gutter-lg flex flex-wrap items-center justify-center gap-gutter-sm">
+      <span class="font-label text-label-sm text-on-secondary mr-1">Testar personagem:</span>
+      <button type="button" data-peso="108" data-altura="1.83" class="preset-btn px-3 py-1 bg-surface hover:bg-primary text-on-surface border-2 border-outline rounded-full font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+        Homer (108 kg)
+      </button>
+      <button type="button" data-peso="59" data-altura="1.70" class="preset-btn px-3 py-1 bg-surface hover:bg-primary text-on-surface border-2 border-outline rounded-full font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+        Marge (59 kg)
+      </button>
+      <button type="button" data-peso="34" data-altura="1.37" class="preset-btn px-3 py-1 bg-surface hover:bg-primary text-on-surface border-2 border-outline rounded-full font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+        Bart (34 kg)
+      </button>
+      <button type="button" data-peso="75" data-altura="1.80" class="preset-btn px-3 py-1 bg-surface hover:bg-primary text-on-surface border-2 border-outline rounded-full font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+        Ned (75 kg)
+      </button>
+    </nav>
+
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('imc-form');
+      const pesoInput = document.getElementById('peso');
+      const alturaInput = document.getElementById('altura');
+      const erroMsg = document.getElementById('erro-msg');
+      const resultadoDiv = document.getElementById('resultado');
+      const imcValorEl = document.getElementById('imc-valor');
+      const donutTextoEl = document.getElementById('donut-texto');
+      const homerFraseEl = document.getElementById('homer-frase');
+      const ponteiroEl = document.getElementById('imc-ponteiro');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      // Mesmas 6 faixas da tabela oficial da OMS da primeira calculadora + posição na barra (6 colunas = 16.66% cada)
+      function obterClassificacao(imc) {
+        const faixa = 100 / 6;
+
+        if (imc < 18.5) {
+          const pct = Math.max(3, Math.min(faixa - 1, ((imc - 12) / (18.5 - 12)) * faixa));
+          return {
+            label: 'Abaixo do peso',
+            pct: pct,
+            frase: '"Precisa de mais rosquinhas, rapaz!" — Homer Simpson'
+          };
+        }
+        if (imc < 25) {
+          const pct = faixa + ((imc - 18.5) / (25 - 18.5)) * faixa;
+          return {
+            label: 'Peso normal',
+            pct: pct,
+            frase: '"Mmm... equilíbrio perfeito!" — Homer Simpson'
+          };
+        }
+        if (imc < 30) {
+          const pct = (faixa * 2) + ((imc - 25) / (30 - 25)) * faixa;
+          return {
+            label: 'Sobrepeso',
+            pct: pct,
+            frase: '"Mais uma rosquinha não faz mal... D\'oh!" — Homer Simpson'
+          };
+        }
+        if (imc < 35) {
+          const pct = (faixa * 3) + ((imc - 30) / (35 - 30)) * faixa;
+          return {
+            label: 'Obesidade Grau I',
+            pct: pct,
+            frase: '"Hora de caminhar até o Bar do Moe!" — Homer Simpson'
+          };
+        }
+        if (imc < 40) {
+          const pct = (faixa * 4) + ((imc - 35) / (40 - 35)) * faixa;
+          return {
+            label: 'Obesidade Grau II',
+            pct: pct,
+            frase: '"O Dr. Hibbert disse para pegar leve nas rosquinhas!" — Homer Simpson'
+          };
+        }
+
+        const pct = Math.min(97, (faixa * 5) + ((imc - 40) / 15) * faixa);
+        return {
+          label: 'Obesidade Grau III',
+          pct: pct,
+          frase: '"D\'oh! Melhor trocar a Duff por uma salada!" — Homer Simpson'
+        };
+      }
+
+      function exibirErro(mensagem) {
+        erroMsg.textContent = mensagem;
+        erroMsg.classList.remove('hidden');
+      }
+
+      function calcularIMC(peso, alturaInformada) {
+        if (isNaN(peso) || isNaN(alturaInformada) || peso <= 0 || alturaInformada <= 0) {
+          exibirErro('Por favor, insira valores válidos maiores que zero.');
+          return;
+        }
+
+        // Aceita tanto altura em metros (ex: 1.75) quanto em centímetros (ex: 175)
+        const alturaEmMetros = alturaInformada > 3 ? alturaInformada / 100 : alturaInformada;
+
+        if (alturaEmMetros < 0.4 || alturaEmMetros > 2.8) {
+          exibirErro('D\'oh! Insira uma altura válida (ex: 1,75 m ou 175 cm).');
+          return;
+        }
+
+        erroMsg.classList.add('hidden');
+
+        const imc = peso / (alturaEmMetros * alturaEmMetros);
+        const imcFormatado = imc.toFixed(2).replace('.', ',');
+        const info = obterClassificacao(imc);
+        const donuts = Math.round(peso / 0.2);
+
+        imcValorEl.textContent = `${imcFormatado} — ${info.label}`;
+        donutTextoEl.textContent = `Você tem o peso de ${donuts.toLocaleString('pt-BR')} donuts`;
+        homerFraseEl.textContent = info.frase;
+        ponteiroEl.style.left = `${info.pct.toFixed(1)}%`;
+        resultadoDiv.classList.remove('hidden');
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const peso = parseFloat(pesoInput.value);
+        const altura = parseFloat(alturaInput.value);
+        calcularIMC(peso, altura);
+      });
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const peso = parseFloat(btn.getAttribute('data-peso'));
+          const altura = parseFloat(btn.getAttribute('data-altura'));
+          pesoInput.value = peso;
+          alturaInput.value = altura;
+          calcularIMC(peso, altura);
+        });
+      });
+    })();
+
+    // Nuvens: cada grupo vaga por um caminho aleatório, diferente a cada carregamento
+    (function () {
+      const nuvens = document.querySelectorAll('.nuvem');
+      if (!nuvens.length) return;
+
+      function aleatorio(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      nuvens.forEach(function (nuvem) {
+        const duracao = aleatorio(14000, 28000);
+        const dx = aleatorio(70, 170);
+        const dy = aleatorio(24, 55);
+        const escalaMin = aleatorio(0.96, 0.99);
+        const escalaMax = aleatorio(1.01, 1.08);
+        const direcao = Math.random() < 0.5 ? -1 : 1;
+        const desvioY = aleatorio(-0.4, 0.4);
+
+        nuvem.animate(
+          [
+            { transform: 'translate(0px, 0px) scale(1)', opacity: 0.45 },
+            {
+              transform: 'translate(' + (direcao * dx * 0.45).toFixed(1) + 'px, ' + (-dy * 0.9).toFixed(1) + 'px) scale(' + escalaMax.toFixed(3) + ')',
+              opacity: 0.35,
+              offset: 0.3
+            },
+            {
+              transform: 'translate(' + (direcao * dx).toFixed(1) + 'px, ' + (-dy * (0.4 + desvioY)).toFixed(1) + 'px) scale(' + escalaMin.toFixed(3) + ')',
+              opacity: 0.5,
+              offset: 0.62
+            },
+            { transform: 'translate(0px, 0px) scale(1)', opacity: 0.45 }
+          ],
+          {
+            duration: duracao,
+            delay: -aleatorio(0, duracao), // cada nuvem começa em uma fase diferente
+            iterations: Infinity,
+            easing: 'ease-in-out'
+          }
+        );
+      });
+    })();
+  </script>
+</body>
+</html>
